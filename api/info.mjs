@@ -69,7 +69,7 @@ const decodeEntities = (s) =>
   s
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
-    .replace(/&#039;|&#x27;/g, "'")
+    .replace(/'|&#x27;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">");
 
@@ -106,7 +106,7 @@ function extract(html) {
   return { hd, sd, title, thumbnail };
 }
 
-export default async (req) => {
+export async function GET(req) {
   const raw = new URL(req.url).searchParams.get("url") || "";
   const target = parseFbUrl(raw);
   if (!target) {
@@ -163,6 +163,4 @@ export default async (req) => {
       502
     );
   }
-};
-
-export const config = { path: "/api/info" };
+}
