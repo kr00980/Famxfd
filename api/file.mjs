@@ -7,7 +7,7 @@ const hostOk = (h) => h.endsWith(".fbcdn.net") || h === "fbcdn.net" || h.endsWit
 const fail = (msg, status = 400) =>
   new Response(msg, { status, headers: { "content-type": "text/plain; charset=utf-8" } });
 
-export default async (req) => {
+export async function GET(req) {
   const params = new URL(req.url).searchParams;
   let target;
   try {
@@ -46,6 +46,4 @@ export default async (req) => {
   if (len) headers.set("content-length", len);
 
   return new Response(upstream.body, { status: 200, headers });
-};
-
-export const config = { path: "/api/file" };
+}
